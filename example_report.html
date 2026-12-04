@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email Risk Report</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px 20px;background:#f4f5f7;color:#1c1e21;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.5}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:#65676b;font-size:13px;margin-bottom:20px}
+.card{background:#fff;border:1px solid #dfe1e5;border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.top{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.subject{font-size:17px;font-weight:650;margin:0 0 8px}
+.meta{font-size:13px;color:#4b4f54}
+.meta b{color:#1c1e21;font-weight:600}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;
+ font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.score{font-size:34px;font-weight:700;line-height:1}
+.score small{font-size:13px;font-weight:500;color:#65676b}
+.track{height:8px;border-radius:99px;background:#e7e9ec;overflow:hidden;margin-top:10px;min-width:220px}
+.fill{height:100%;border-radius:99px}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#65676b;margin:26px 0 10px}
+.finding{border-left:4px solid #ccc;padding:12px 14px;background:#fafbfc;border-radius:0 8px 8px 0;margin-bottom:10px}
+.finding .hd{font-weight:650;font-size:14px}
+.finding .rid{color:#8a8f98;font-weight:500;font-size:12px}
+.finding p{margin:6px 0 0;font-size:13.5px;color:#3c4043}
+.finding .ev{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
+ background:#eef0f3;padding:2px 6px;border-radius:5px;display:inline-block;margin-top:6px;
+ word-break:break-word}
+.sev-critical{border-color:#7a0b0b}.sev-high{border-color:#b3261e}
+.sev-medium{border-color:#e08c00}.sev-low{border-color:#8f9b2a}.sev-info{border-color:#9aa0a6}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #eceef1;vertical-align:top}
+th{color:#65676b;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+.pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.none{color:#0f7b3f;font-size:14px}
+.foot{text-align:center;color:#8a8f98;font-size:12px;margin-top:26px}
+</style></head>
+<body><div class="wrap">
+<h1>Email Risk Report</h1>
+<div class="sub">6 message(s) scanned &middot; 4 flagged &middot; generated 04 Dec 2026, 03:40 UTC &middot; analyzer v1.0.0</div>
+<div class="card"><h2 style="margin-top:0">Overview</h2>
+<table><tr><th>Source</th><th>Subject</th><th>From</th><th>Verdict</th><th>Score</th></tr>
+<tr><td><code>samples/01_phishing_bank_otp.eml</code></td><td>URGENT: Your account will be suspended within 24 hours</td><td>alerts@hdfcbank-verify.xyz</td><td><span class="badge" style="color:#7a0b0b;background:#fbdcdc">Critical</span></td><td>100</td></tr><tr><td><code>samples/02_bec_gift_card.eml</code></td><td>Quick favour - client appreciation</td><td>md.office@vaishnavi-group.co</td><td><span class="badge" style="color:#7a0b0b;background:#fbdcdc">Critical</span></td><td>100</td></tr><tr><td><code>samples/03_malware_invoice.eml</code></td><td>Invoice INV-2026-9931</td><td>accounts@vaishnavi-traders.co.in</td><td><span class="badge" style="color:#7a0b0b;background:#fbdcdc">Critical</span></td><td>80</td></tr><tr><td><code>samples/04_legit_bank_notice.eml</code></td><td>Your November 2026 account statement is ready</td><td>alerts@hdfcbank.com</td><td><span class="badge" style="color:#0f7b3f;background:#e6f6ec">Clean</span></td><td>0</td></tr><tr><td><code>samples/05_legit_meeting.eml</code></td><td>Notes from Tuesday&#x27;s design review</td><td>priya.raghavan@northbridge.co.in</td><td><span class="badge" style="color:#0f7b3f;background:#e6f6ec">Clean</span></td><td>0</td></tr><tr><td><code>samples/06_text_scam.txt</code></td><td>(no subject)</td><td>-</td><td><span class="badge" style="color:#7a0b0b;background:#fbdcdc">Critical</span></td><td>100</td></tr></table></div>
+<div class="card">
+<div class="top"><div>
+<p class="subject">URGENT: Your account will be suspended within 24 hours</p>
+<div class="meta">
+<div><b>From:</b> &quot;HDFC Bank Alerts&quot; &lt;alerts@hdfcbank-verify.xyz&gt;</div>
+<div><b>Reply-To:</b> support@hdfc-helpdesk.top</div>
+<div><b>Date:</b> 2026-12-03T09:14:00+00:00</div>
+<div><b>Source:</b> samples/01_phishing_bank_otp.eml</div>
+</div></div><div style="text-align:right">
+<div class="score" style="color:#7a0b0b">100<small>/100</small></div>
+<div style="margin-top:8px"><span class="badge" style="color:#7a0b0b;background:#fbdcdc">Critical</span></div>
+<div class="track"><div class="fill" style="width:100%;background:#7a0b0b"></div></div>
+</div></div>
+<p class="meta" style="margin-top:14px">Almost certainly an attack. Do not interact. Report it.</p>
+</div>
+<h2>Findings (14)</h2>
+<div class="card finding sev-critical">
+<div class="hd">Credential harvesting (password / OTP / PIN) <span class="rid">R003 &middot; credential theft</span></div>
+<div><span class="ev">&quot;To restore access, confirm your account number and share the OTP sent to&quot; (OTP / verification code)</span></div>
+<p>The email asks you to send or type a secret: OTP / verification code. No bank, exchange, delivery firm or IT desk ever asks for these by email.</p>
+<p><b>Do this:</b> Never reply with a password or OTP. Change the password if you already did.</p>
+</div>
+<div class="card finding sev-critical">
+<div class="hd">Suspicious links <span class="rid">R006 &middot; links</span></div>
+<div><span class="ev">the link claims to be HDFC Bank (hdfcbank) but the domain is secure-login-verify.xyz, which HDFC Bank does not own | http://hdfcbank.secure-login-verify.xyz/kyc/verify?session=8f3a91c2</span></div>
+<p>1 of 1 link in this message: the domain is built to look like the real brand while belonging to someone else.</p>
+<p><b>Do this:</b> Do not click. Type the official address yourself, or open the service&#x27;s app and check for messages there.</p>
+</div>
+<div class="card finding sev-critical">
+<div class="hd">Sender identity problems <span class="rid">R007 &middot; identity</span></div>
+<div><span class="ev">display name &quot;HDFC Bank Alerts&quot; with address alerts@hdfcbank-verify.xyz</span></div>
+<p>The sender calls itself &quot;HDFC Bank Alerts&quot; but writes from hdfcbank-verify.xyz, which HDFC Bank does not own. The display name is free text; only the domain is real.</p>
+<p><b>Do this:</b> Treat the message as forged. Report it to the brand&#x27;s official abuse address.</p>
+</div>
+<div class="card finding sev-critical">
+<div class="hd">Failed sender authentication (SPF / DKIM / DMARC) <span class="rid">R008 &middot; headers</span></div>
+<div><span class="ev">dkim=fail, dmarc=fail, spf=fail</span></div>
+<p>The receiving server&#x27;s own check says this message was not sent by an authorised server for hdfcbank-verify.xyz. The From address is forged.</p>
+<p><b>Do this:</b> Do not trust the sender. Report the message as phishing.</p>
+</div>
+<div class="card finding sev-critical">
+<div class="hd">Hidden or deceptive HTML <span class="rid">R010 &middot; obfuscation</span></div>
+<div><span class="ev">a password field or POST form inside the email body</span></div>
+<p>The email carries a login form. Typing into it sends your password to whoever built the message.</p>
+<p><b>Do this:</b> Never type a password into an email. Use the site or app directly.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Urgency and deadline pressure <span class="rid">R001 &middot; social engineering</span></div>
+<div><span class="ev">phrases: immediately, urgent, hours-long deadline, act now, suspension threat, consequence</span></div>
+<p>The message pushes you to act before you can think or check. 6 separate pressure phrases appear in the subject or body.</p>
+<p><b>Do this:</b> Do not act from the email. Open the bank or service site yourself, or call the number printed on your card or statement.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Threats and scare tactics <span class="rid">R002 &middot; social engineering</span></div>
+<div><span class="ev">phrases: account closure, suspicious activity claim</span></div>
+<p>The message threatens a loss (account closure, legal action, money) to make you comply. Legitimate firms do not run collections or closures through an email link.</p>
+<p><b>Do this:</b> Ignore the threat and verify the claim through the official app or helpline.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Request for personal or financial data <span class="rid">R004 &middot; data harvesting</span></div>
+<div><span class="ev">&quot;To restore access, confirm your account number and share the OTP sent to&quot; (bank account number)</span></div>
+<p>The email asks for identity or account data (bank account number). This is the raw material for identity theft and loan fraud.</p>
+<p><b>Do this:</b> Share these only inside the official app or at a branch counter, never by email.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Suspicious links <span class="rid">R006 &middot; links</span></div>
+<div><span class="ev">the link text shows hdfcbank.com (real HDFC Bank) but clicking it goes to secure-login-verify.xyz | http://hdfcbank.secure-login-verify.xyz/kyc/verify?session=8f3a91c2</span></div>
+<p>1 of 1 link in this message: the visible link text and the real destination disagree, so what you click is not what you see.</p>
+<p><b>Do this:</b> Do not click. Type the official address yourself, or open the service&#x27;s app and check for messages there.</p>
+</div>
+<div class="card finding sev-medium">
+<div class="hd">Suspicious links <span class="rid">R006 &middot; links</span></div>
+<div><span class="ev">the domain ends in .xyz, a cheap TLD that phishing kits use heavily | http://hdfcbank.secure-login-verify.xyz/kyc/verify?session=8f3a91c2</span></div>
+<p>1 of 1 link in this message: cheap TLDs are where bulk phishing kits are hosted.</p>
+<p><b>Do this:</b> Do not click. Type the official address yourself, or open the service&#x27;s app and check for messages there.</p>
+</div>
+<div class="card finding sev-medium">
+<div class="hd">Sender identity problems <span class="rid">R007 &middot; identity</span></div>
+<div><span class="ev">replies would go to support@hdfc-helpdesk.top instead of hdfcbank-verify.xyz</span></div>
+<p>The message is sent from one domain but steers the reply to another. This is how invoice and CEO fraud stay out of the real company&#x27;s mail logs.</p>
+<p><b>Do this:</b> Reply only to the address you already have for that person, never via Reply-To.</p>
+</div>
+<div class="card finding sev-medium">
+<div class="hd">Sender identity problems <span class="rid">R007 &middot; identity</span></div>
+<div><span class="ev">Return-Path bulk-sender-cdn.top vs From hdfcbank-verify.xyz</span></div>
+<p>Bounces for this message go to a different domain than the one shown as sender, so the sender address is likely cosmetic.</p>
+<p><b>Do this:</b> Trust the domain in Return-Path and Received headers over the From line.</p>
+</div>
+<div class="card finding sev-low">
+<div class="hd">Suspicious links <span class="rid">R006 &middot; links</span></div>
+<div><span class="ev">the link is plain http, so the page and anything typed into it travel unencrypted | http://hdfcbank.secure-login-verify.xyz/kyc/verify?session=8f3a91c2</span></div>
+<p>1 of 1 link in this message: without TLS, anything typed on the page crosses the network in the clear.</p>
+<p><b>Do this:</b> Do not click. Type the official address yourself, or open the service&#x27;s app and check for messages there.</p>
+</div>
+<div class="card finding sev-low">
+<div class="hd">Impersonal greeting <span class="rid">R015 &middot; social engineering</span></div>
+<div><span class="ev">&quot;Dear Customer&quot;-style opening</span></div>
+<p>A firm that holds your account greets you by name. A generic opening means the same text went to thousands of addresses.</p>
+<p><b>Do this:</b> Low priority on its own, but it is a standard phishing tell.</p>
+</div>
+<h2>Links (1)</h2><div class="card"><table><tr><th>Risk</th><th>Destination</th><th>Problem</th></tr>
+<tr><td><span class="pill" style="color:#7a0b0b;background:#fbdcdc">CRITICAL</span></td><td><code>http://hdfcbank.secure-login-verify.xyz/kyc/verify?session=8f3a91c2</code><div class="meta">shown as: www.hdfcbank.com</div></td><td>the link is plain http, so the page and anything typed into it travel unencrypted<br>the domain ends in .xyz, a cheap TLD that phishing kits use heavily<br>the link claims to be HDFC Bank (hdfcbank) but the domain is secure-login-verify.xyz, which HDFC Bank does not own<br>the link text shows hdfcbank.com (real HDFC Bank) but clicking it goes to secure-login-verify.xyz</td></tr>
+</table></div>
+<div class="card">
+<div class="top"><div>
+<p class="subject">Quick favour - client appreciation</p>
+<div class="meta">
+<div><b>From:</b> &quot;Rakesh Menon (MD)&quot; &lt;md.office@vaishnavi-group.co&gt;</div>
+<div><b>Reply-To:</b> rakesh.menon.md@gmail.com</div>
+<div><b>Date:</b> 2026-12-03T09:14:00+00:00</div>
+<div><b>Source:</b> samples/02_bec_gift_card.eml</div>
+</div></div><div style="text-align:right">
+<div class="score" style="color:#7a0b0b">100<small>/100</small></div>
+<div style="margin-top:8px"><span class="badge" style="color:#7a0b0b;background:#fbdcdc">Critical</span></div>
+<div class="track"><div class="fill" style="width:100%;background:#7a0b0b"></div></div>
+</div></div>
+<p class="meta" style="margin-top:14px">Almost certainly an attack. Do not interact. Report it.</p>
+</div>
+<h2>Findings (5)</h2>
+<div class="card finding sev-critical">
+<div class="hd">Payment or bank-detail change request <span class="rid">R005 &middot; financial fraud</span></div>
+<div><span class="ev">phrases: gift card</span></div>
+<p>The email asks for money or a change of payment details (gift card). Gift cards, crypto and advance fees are unrecoverable once paid.</p>
+<p><b>Do this:</b> Confirm any payment change by calling a number you already have on file, not one from the email.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Sender identity problems <span class="rid">R007 &middot; identity</span></div>
+<div><span class="ev">replies would go to rakesh.menon.md@gmail.com instead of vaishnavi-group.co (a free mailbox provider)</span></div>
+<p>The message is sent from one domain but steers the reply to another. This is how invoice and CEO fraud stay out of the real company&#x27;s mail logs.</p>
+<p><b>Do this:</b> Reply only to the address you already have for that person, never via Reply-To.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Secrecy and unusual channel <span class="rid">R014 &middot; social engineering</span></div>
+<div><span class="ev">phrases: secrecy request, sender unreachable pretext</span></div>
+<p>The sender asks you to keep the message quiet or explains why they cannot be reached by phone (secrecy request, sender unreachable pretext). Real colleagues do not need secrecy about money or credentials.</p>
+<p><b>Do this:</b> Verify in person or on a number you already have. Never act on secrecy alone.</p>
+</div>
+<div class="card finding sev-medium">
+<div class="hd">Urgency and deadline pressure <span class="rid">R001 &middot; social engineering</span></div>
+<div><span class="ev">phrases: hours-long deadline</span></div>
+<p>The message pushes you to act before you can think or check. 1 separate pressure phrase appear in the subject or body.</p>
+<p><b>Do this:</b> Do not act from the email. Open the bank or service site yourself, or call the number printed on your card or statement.</p>
+</div>
+<div class="card finding sev-medium">
+<div class="hd">Sender identity problems <span class="rid">R007 &middot; identity</span></div>
+<div><span class="ev">Return-Path mailer-relay.top vs From vaishnavi-group.co</span></div>
+<p>Bounces for this message go to a different domain than the one shown as sender, so the sender address is likely cosmetic.</p>
+<p><b>Do this:</b> Trust the domain in Return-Path and Received headers over the From line.</p>
+</div>
+<div class="card">
+<div class="top"><div>
+<p class="subject">Invoice INV-2026-9931</p>
+<div class="meta">
+<div><b>From:</b> &quot;Vaishnavi Traders - Accounts&quot; &lt;accounts@vaishnavi-traders.co.in&gt;</div>
+<div><b>Date:</b> 2026-12-03T09:14:00+00:00</div>
+<div><b>Source:</b> samples/03_malware_invoice.eml</div>
+</div></div><div style="text-align:right">
+<div class="score" style="color:#7a0b0b">80<small>/100</small></div>
+<div style="margin-top:8px"><span class="badge" style="color:#7a0b0b;background:#fbdcdc">Critical</span></div>
+<div class="track"><div class="fill" style="width:80%;background:#7a0b0b"></div></div>
+</div></div>
+<p class="meta" style="margin-top:14px">Almost certainly an attack. Do not interact. Report it.</p>
+</div>
+<h2>Findings (2)</h2>
+<div class="card finding sev-critical">
+<div class="hd">Dangerous attachment <span class="rid">R009 &middot; attachments</span></div>
+<div><span class="ev">invoice_2026.pdf.exe (application/octet-stream, 27 bytes)</span></div>
+<p>The attachment is a program (EXE), not a document. Opening it runs code on your machine. It is also dressed up as a &quot;pdf&quot; file.</p>
+<p><b>Do this:</b> Do not open it. Delete the mail and report it.</p>
+</div>
+<div class="card finding sev-critical">
+<div class="hd">Dangerous attachment <span class="rid">R009 &middot; attachments</span></div>
+<div><span class="ev">invoice_2026.zip contains: invoice_2026.js</span></div>
+<p>The archive holds an executable. Zipping a program is the usual way to slip it past mail filters.</p>
+<p><b>Do this:</b> Do not extract or run anything from this archive.</p>
+</div>
+<h2>Attachments (2)</h2><div class="card"><table><tr><th>File</th><th>Type</th><th>Size</th></tr>
+<tr><td>invoice_2026.pdf.exe</td><td>application/octet-stream</td><td>27 B</td></tr>
+<tr><td>invoice_2026.zip<div class="meta">contains: invoice_2026.js, readme.txt</div></td><td>application/zip</td><td>290 B</td></tr>
+</table></div>
+<div class="card">
+<div class="top"><div>
+<p class="subject">Your November 2026 account statement is ready</p>
+<div class="meta">
+<div><b>From:</b> &quot;HDFC Bank&quot; &lt;alerts@hdfcbank.com&gt;</div>
+<div><b>Date:</b> 2026-12-03T09:14:00+00:00</div>
+<div><b>Source:</b> samples/04_legit_bank_notice.eml</div>
+</div></div><div style="text-align:right">
+<div class="score" style="color:#0f7b3f">0<small>/100</small></div>
+<div style="margin-top:8px"><span class="badge" style="color:#0f7b3f;background:#e6f6ec">Clean</span></div>
+<div class="track"><div class="fill" style="width:0%;background:#0f7b3f"></div></div>
+</div></div>
+<p class="meta" style="margin-top:14px">No risk indicators found.</p>
+</div>
+<h2>Findings (0)</h2>
+<div class="card"><p class="none">No risk indicators found in this message.</p></div>
+<h2>Links (1)</h2><div class="card"><table><tr><th>Risk</th><th>Destination</th><th>Problem</th></tr>
+<tr><td><span class="pill" style="color:#0f7b3f;background:#e6f6ec">INFO</span></td><td><code>https://www.hdfcbank.com/personal/statement/november-2026</code></td><td>no issue found</td></tr>
+</table></div>
+<div class="card">
+<div class="top"><div>
+<p class="subject">Notes from Tuesday&#x27;s design review</p>
+<div class="meta">
+<div><b>From:</b> &quot;Priya Raghavan&quot; &lt;priya.raghavan@northbridge.co.in&gt;</div>
+<div><b>Date:</b> 2026-12-03T09:14:00+00:00</div>
+<div><b>Source:</b> samples/05_legit_meeting.eml</div>
+</div></div><div style="text-align:right">
+<div class="score" style="color:#0f7b3f">0<small>/100</small></div>
+<div style="margin-top:8px"><span class="badge" style="color:#0f7b3f;background:#e6f6ec">Clean</span></div>
+<div class="track"><div class="fill" style="width:0%;background:#0f7b3f"></div></div>
+</div></div>
+<p class="meta" style="margin-top:14px">No risk indicators found.</p>
+</div>
+<h2>Findings (0)</h2>
+<div class="card"><p class="none">No risk indicators found in this message.</p></div>
+<div class="card">
+<div class="top"><div>
+<p class="subject">(no subject)</p>
+<div class="meta">
+<div><b>From:</b> (unknown sender)</div>
+<div><b>Source:</b> samples/06_text_scam.txt</div>
+</div></div><div style="text-align:right">
+<div class="score" style="color:#7a0b0b">100<small>/100</small></div>
+<div style="margin-top:8px"><span class="badge" style="color:#7a0b0b;background:#fbdcdc">Critical</span></div>
+<div class="track"><div class="fill" style="width:100%;background:#7a0b0b"></div></div>
+</div></div>
+<p class="meta" style="margin-top:14px">Almost certainly an attack. Do not interact. Report it.</p>
+</div>
+<h2>Findings (10)</h2>
+<div class="card finding sev-critical">
+<div class="hd">Payment or bank-detail change request <span class="rid">R005 &middot; financial fraud</span></div>
+<div><span class="ev">phrases: gift card, advance fee</span></div>
+<p>The email asks for money or a change of payment details (gift card, advance fee). Gift cards, crypto and advance fees are unrecoverable once paid.</p>
+<p><b>Do this:</b> Confirm any payment change by calling a number you already have on file, not one from the email.</p>
+</div>
+<div class="card finding sev-critical">
+<div class="hd">Suspicious links <span class="rid">R006 &middot; links</span></div>
+<div><span class="ev">the link claims to be the Income Tax Department (incometax-refund-claim) but the domain is incometax-refund-claim.top, which the Income Tax Department does not own | http://incometax-refund-claim.top/verify</span></div>
+<p>1 of 2 links in this message: the domain is built to look like the real brand while belonging to someone else.</p>
+<p><b>Do this:</b> Do not click. Type the official address yourself, or open the service&#x27;s app and check for messages there.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Request for personal or financial data <span class="rid">R004 &middot; data harvesting</span></div>
+<div><span class="ev">&quot;To release the prize money, share your account number, IFSC code and PAN&quot; (bank account number)</span></div>
+<p>The email asks for identity or account data (bank account number). This is the raw material for identity theft and loan fraud.</p>
+<p><b>Do this:</b> Share these only inside the official app or at a branch counter, never by email.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Too-good-to-be-true offer <span class="rid">R013 &middot; social engineering</span></div>
+<div><span class="ev">phrases: prize / lottery, reward bait</span></div>
+<p>The message dangles a reward (prize / lottery, reward bait) to get you to act. Money or prizes you never entered for are always bait.</p>
+<p><b>Do this:</b> Delete it. Never pay a fee to receive a prize or a job.</p>
+</div>
+<div class="card finding sev-high">
+<div class="hd">Secrecy and unusual channel <span class="rid">R014 &middot; social engineering</span></div>
+<div><span class="ev">phrases: secrecy request</span></div>
+<p>The sender asks you to keep the message quiet or explains why they cannot be reached by phone (secrecy request). Real colleagues do not need secrecy about money or credentials.</p>
+<p><b>Do this:</b> Verify in person or on a number you already have. Never act on secrecy alone.</p>
+</div>
+<div class="card finding sev-medium">
+<div class="hd">Urgency and deadline pressure <span class="rid">R001 &middot; social engineering</span></div>
+<div><span class="ev">phrases: immediately, hours-long deadline</span></div>
+<p>The message pushes you to act before you can think or check. 2 separate pressure phrases appear in the subject or body.</p>
+<p><b>Do this:</b> Do not act from the email. Open the bank or service site yourself, or call the number printed on your card or statement.</p>
+</div>
+<div class="card finding sev-medium">
+<div class="hd">Suspicious links <span class="rid">R006 &middot; links</span></div>
+<div><span class="ev">the link is a URL shortener (bit.ly), so the real destination is hidden | http://bit.ly/3xQz9k</span></div>
+<p>1 of 2 links in this message: a shortener hides the destination until you have already clicked.</p>
+<p><b>Do this:</b> Do not click. Type the official address yourself, or open the service&#x27;s app and check for messages there.</p>
+</div>
+<div class="card finding sev-medium">
+<div class="hd">Suspicious links <span class="rid">R006 &middot; links</span></div>
+<div><span class="ev">the domain ends in .top, a cheap TLD that phishing kits use heavily | http://incometax-refund-claim.top/verify</span></div>
+<p>1 of 2 links in this message: cheap TLDs are where bulk phishing kits are hosted.</p>
+<p><b>Do this:</b> Do not click. Type the official address yourself, or open the service&#x27;s app and check for messages there.</p>
+</div>
+<div class="card finding sev-low">
+<div class="hd">Suspicious links <span class="rid">R006 &middot; links</span></div>
+<div><span class="ev">the link is plain http, so the page and anything typed into it travel unencrypted | http://bit.ly/3xQz9k , http://incometax-refund-claim.top/verify</span></div>
+<p>2 of 2 links in this message: without TLS, anything typed on the page crosses the network in the clear.</p>
+<p><b>Do this:</b> Do not click. Type the official address yourself, or open the service&#x27;s app and check for messages there.</p>
+</div>
+<div class="card finding sev-low">
+<div class="hd">Text obfuscation and shouting <span class="rid">R011 &middot; obfuscation</span></div>
+<div><span class="ev">3 exclamation marks</span></div>
+<p>Heavy punctuation is a bulk-marketing and scam tell.</p>
+<p><b>Do this:</b> Nothing to do beyond treating the sender with suspicion.</p>
+</div>
+<h2>Links (2)</h2><div class="card"><table><tr><th>Risk</th><th>Destination</th><th>Problem</th></tr>
+<tr><td><span class="pill" style="color:#a05c00;background:#fff3e0">MEDIUM</span></td><td><code>http://bit.ly/3xQz9k</code></td><td>the link is plain http, so the page and anything typed into it travel unencrypted<br>the link is a URL shortener (bit.ly), so the real destination is hidden</td></tr>
+<tr><td><span class="pill" style="color:#7a0b0b;background:#fbdcdc">CRITICAL</span></td><td><code>http://incometax-refund-claim.top/verify</code></td><td>the link is plain http, so the page and anything typed into it travel unencrypted<br>the domain ends in .top, a cheap TLD that phishing kits use heavily<br>the link claims to be the Income Tax Department (incometax-refund-claim) but the domain is incometax-refund-claim.top, which the Income Tax Department does not own</td></tr>
+</table></div>
+<div class="foot">Generated by email-risk-analyzer v1.0.0 &middot; heuristic analysis, not a guarantee</div>
+</div></body></html>
